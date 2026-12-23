@@ -1,0 +1,2249 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ира Мешич — Портфолио</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Unbounded:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-0: #040916;
+      --bg-1: #071329;
+      --bg-2: #0c1d3d;
+      --card-bg: rgba(11, 24, 48, 0.78);
+      --card-border: rgba(147, 197, 253, 0.2);
+      --ice: #7dd3fc;
+      --ice-bright: #e0f2fe;
+      --blue-glow: #38bdf8;
+      --crimson: #f43f5e;
+      --crimson-dark: #e11d48;
+      --crimson-glow: rgba(244, 63, 94, 0.42);
+      --text: #f8fafc;
+      --muted: #9eb5d4;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      scroll-behavior: smooth;
+      background: var(--bg-0);
+      overflow-x: hidden;
+    }
+    body {
+      font-family: "Manrope", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, var(--bg-0) 0%, var(--bg-1) 46%, var(--bg-2) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      touch-action: pan-y;
+    }
+
+    /* ===== ЭКРАН ЗАГРУЗКИ (ПРЕЛОАДЕР) ===== */
+    .preloader {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: radial-gradient(circle at 50% 42%, #0c1f42 0%, #040916 70%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      transition: opacity 0.55s ease, visibility 0.55s ease;
+    }
+    .preloader.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .loader-box {
+      position: relative;
+      width: 112px;
+      height: 152px;
+      border-radius: 22px;
+      border: 1.5px solid rgba(125, 211, 252, 0.3);
+      background: rgba(10, 22, 46, 0.85);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 42px rgba(56, 189, 248, 0.22), inset 0 0 24px rgba(244, 63, 94, 0.08);
+      overflow: hidden;
+    }
+    .loader-box::before {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; height: 3px;
+      background: linear-gradient(90deg, var(--blue-glow), var(--crimson));
+    }
+    .loader-initials {
+      font-family: "Unbounded", sans-serif;
+      font-size: 30px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      color: #fff;
+    }
+    .loader-initials span { color: var(--crimson); }
+    .loader-sub {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ice);
+      margin-top: 4px;
+    }
+    .loader-pct {
+      font-family: "Unbounded", sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: #fff;
+    }
+    .loader-caption {
+      font-size: 11px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+
+    /* ===== ПОЛОСКА ПРОГРЕССА СКРОЛЛА ===== */
+    .scroll-progress {
+      position: fixed;
+      top: 0; left: 0; height: 3px; width: 0%;
+      z-index: 90;
+      background: linear-gradient(90deg, var(--blue-glow), var(--ice), var(--crimson));
+      box-shadow: 0 0 12px var(--crimson-glow);
+    }
+
+    /* ===== ФОН: АВАТАРКА (20%), СЕВЕРНОЕ СИЯНИЕ, СНЕГ, ГИРЛЯНДА ===== */
+    .avatar-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      background-size: cover;
+      background-position: center 20%;
+      background-repeat: no-repeat;
+      opacity: 0.20;
+      filter: saturate(0.85) contrast(1.06);
+      pointer-events: none;
+      -webkit-mask-image: radial-gradient(ellipse 85% 78% at 50% 34%, #000 35%, rgba(0,0,0,0.4) 72%, transparent 100%);
+      mask-image: radial-gradient(ellipse 85% 78% at 50% 34%, #000 35%, rgba(0,0,0,0.4) 72%, transparent 100%);
+    }
+    .aurora-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 1;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .aurora-glow {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(80px);
+      opacity: 0.34;
+    }
+    .aurora-a {
+      width: 56vw; height: 48vh; top: -12vh; left: -10vw;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.65), transparent 70%);
+    }
+    .aurora-b {
+      width: 50vw; height: 46vh; top: 8vh; right: -12vw;
+      background: radial-gradient(circle, rgba(244, 63, 94, 0.34), rgba(56, 189, 248, 0.18), transparent 70%);
+    }
+    .aurora-c {
+      width: 55vw; height: 42vh; bottom: -14vh; left: 20vw;
+      background: radial-gradient(circle, rgba(59, 130, 246, 0.36), transparent 72%);
+    }
+
+    #snow-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 45;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .garland-wrap {
+      position: fixed;
+      top: 0; left: 0; width: 100%; height: 42px;
+      z-index: 40;
+      pointer-events: none;
+      overflow: hidden;
+    }
+    .garland-svg { width: 100%; height: 42px; display: block; }
+    .garland-wire { fill: none; stroke: rgba(186, 230, 253, 0.25); stroke-width: 1.2; }
+    .bulb { animation: bulbPulse var(--dur, 2.5s) ease-in-out infinite alternate; animation-delay: var(--del, 0s); }
+    @keyframes bulbPulse { 0% { opacity: 0.35; } 100% { opacity: 1; } }
+
+    /* ===== ШАПКА НАВИГАЦИИ ===== */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(5, 11, 24, 0.72);
+      border-bottom: 1px solid rgba(147, 197, 253, 0.14);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+    }
+    .brand-mark {
+      font-family: "Unbounded", sans-serif;
+      font-weight: 800;
+      font-size: 15px;
+      letter-spacing: 0.04em;
+    }
+    .brand-mark span { color: var(--crimson); }
+    .brand-sub { font-size: 12px; color: var(--muted); font-weight: 600; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .nav-link {
+      color: var(--ice-bright);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .nav-link:hover { background: rgba(125, 211, 252, 0.12); }
+    .snow-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid rgba(147, 197, 253, 0.28);
+      background: rgba(12, 27, 54, 0.72);
+      color: var(--ice-bright);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, opacity 0.2s ease;
+    }
+    .snow-btn:hover { border-color: var(--ice); }
+    .snow-btn.off { opacity: 0.5; }
+    .nav-cta {
+      text-decoration: none;
+      background: linear-gradient(135deg, var(--crimson), var(--crimson-dark));
+      color: #fff;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 8px 16px;
+      border-radius: 999px;
+      box-shadow: 0 6px 20px var(--crimson-glow);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 10px 26px rgba(244, 63, 94, 0.56);
+    }
+
+    /* ===== ГЛАВНЫЙ КОНТЕЙНЕР ===== */
+    .page { position: relative; z-index: 10; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+
+    /* ===== HERO СЕКЦИЯ ===== */
+    .hero { padding: 56px 0 42px; }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 44px;
+      align-items: center;
+    }
+    .hero-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ice-bright);
+      background: rgba(14, 34, 68, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      margin-bottom: 18px;
+    }
+    .hero-pill-dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--crimson);
+      box-shadow: 0 0 10px var(--crimson);
+    }
+    .hero h1 {
+      font-family: "Unbounded", sans-serif;
+      font-size: clamp(28px, 4.6vw, 52px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.025em;
+      margin-bottom: 18px;
+      text-transform: uppercase;
+    }
+    .hero h1 .accent-red {
+      color: var(--crimson);
+      text-shadow: 0 0 32px rgba(244, 63, 94, 0.42);
+    }
+    .hero h1 .accent-ice {
+      background: linear-gradient(120deg, #ffffff 10%, #7dd3fc 90%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+    .hero-bio { color: var(--muted); font-size: 16px; max-width: 520px; margin-bottom: 26px; }
+    .hero-buttons { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 26px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, var(--crimson) 0%, #be123c 100%);
+      box-shadow: 0 12px 30px var(--crimson-glow), inset 0 1px 0 rgba(255,255,255,0.28);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(244, 63, 94, 0.56);
+    }
+    .btn-primary svg { width: 18px; height: 18px; fill: currentColor; }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ice-bright);
+      font-weight: 700;
+      font-size: 15px;
+      padding: 14px 24px;
+      border-radius: 999px;
+      background: rgba(12, 27, 54, 0.72);
+      border: 1px solid rgba(125, 211, 252, 0.34);
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn-secondary:hover {
+      transform: translateY(-2px);
+      border-color: var(--ice);
+      background: rgba(20, 44, 86, 0.85);
+    }
+    .snow-hint {
+      margin-top: 18px;
+      font-size: 12px;
+      color: rgba(186, 230, 253, 0.72);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ===== СТОПКА ЛУЧШИХ РИЛСОВ В HERO ===== */
+    .deck-wrap { display: flex; flex-direction: column; align-items: center; gap: 16px; }
+    .deck-stage { position: relative; width: 270px; height: 440px; }
+    .deck-card {
+      position: absolute;
+      inset: 0;
+      border-radius: 24px;
+      overflow: hidden;
+      background: #071329;
+      border: 1.5px solid rgba(125, 211, 252, 0.36);
+      box-shadow: 0 22px 48px rgba(0, 0, 0, 0.55);
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease, filter 0.45s ease, border-color 0.3s ease;
+      cursor: pointer;
+    }
+    .deck-card.pos-0 {
+      z-index: 3;
+      transform: translateX(0) rotate(0deg) scale(1);
+      opacity: 1;
+      border-color: rgba(244, 63, 94, 0.65);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.6), 0 0 34px rgba(56, 189, 248, 0.22);
+    }
+    .deck-card.pos-1 {
+      z-index: 2;
+      transform: translateX(34px) translateY(10px) rotate(6deg) scale(0.92);
+      opacity: 0.65;
+      filter: brightness(0.75);
+    }
+    .deck-card.pos-2 {
+      z-index: 1;
+      transform: translateX(-34px) translateY(12px) rotate(-6deg) scale(0.9);
+      opacity: 0.55;
+      filter: brightness(0.68);
+    }
+    .deck-card.pos-hidden { z-index: 0; transform: scale(0.84); opacity: 0; pointer-events: none; }
+    .deck-card img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .deck-card-label {
+      position: absolute;
+      left: 14px; right: 14px; bottom: 14px;
+      z-index: 3;
+      font-size: 13px;
+      font-weight: 700;
+      color: #fff;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.85);
+    }
+    .deck-controls { display: flex; align-items: center; gap: 12px; }
+    .deck-arrow {
+      width: 34px; height: 34px;
+      border-radius: 50%;
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      background: rgba(11, 24, 48, 0.8);
+      color: var(--ice-bright);
+      font-size: 15px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .deck-arrow:hover { border-color: var(--crimson); background: rgba(244, 63, 94, 0.2); }
+    .deck-dots { display: flex; gap: 6px; align-items: center; }
+    .deck-dot {
+      width: 7px; height: 7px;
+      border-radius: 999px;
+      background: rgba(147, 197, 253, 0.3);
+      border: none;
+      cursor: pointer;
+      transition: width 0.25s ease, background 0.25s ease;
+    }
+    .deck-dot.active { width: 22px; background: var(--crimson); box-shadow: 0 0 10px var(--crimson-glow); }
+
+    /* ===== БЕГУЩАЯ СТРОКА ===== */
+    .marquee {
+      margin: 18px 0 46px;
+      border-top: 1px solid rgba(147, 197, 253, 0.14);
+      border-bottom: 1px solid rgba(147, 197, 253, 0.14);
+      background: rgba(6, 15, 32, 0.62);
+      overflow: hidden;
+      padding: 13px 0;
+    }
+    .marquee-track { display: flex; width: max-content; gap: 28px; animation: marqueeScroll 24s linear infinite; }
+    .marquee-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      font-family: "Unbounded", sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ice-bright);
+      white-space: nowrap;
+    }
+    .marquee-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 8px var(--crimson); }
+    @keyframes marqueeScroll { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+    /* ===== РАЗДЕЛ «МОЁ ПОРТФОЛИО» ===== */
+    .portfolio-sec { padding: 18px 0 64px; }
+    .sec-head { margin-bottom: 42px; }
+    .sec-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--crimson);
+      margin-bottom: 8px;
+    }
+    .sec-head h2 {
+      font-family: "Unbounded", sans-serif;
+      font-size: clamp(28px, 4.4vw, 48px);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .sec-head p { color: var(--muted); font-size: 15px; max-width: 560px; }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 34px 28px;
+      align-items: start;
+    }
+    .reel-card {
+      position: relative;
+      background: var(--card-bg);
+      border: 1px solid var(--card-border);
+      border-top-color: rgba(224, 242, 254, 0.34);
+      border-radius: 26px;
+      padding: 14px;
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.42);
+      opacity: 0;
+      transform: translateY(34px) scale(0.96);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+        transform 0.55s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0ms),
+        border-color 0.28s ease,
+        box-shadow 0.32s ease;
+    }
+    .reel-card.visible { opacity: 1; transform: translateY(0) scale(1); }
+    @media (min-width: 960px) {
+      .reel-card.visible:nth-child(3n+1) { transform: rotate(-1.6deg) translateY(0px); }
+      .reel-card.visible:nth-child(3n+2) { transform: rotate(0.9deg) translateY(34px); }
+      .reel-card.visible:nth-child(3n+3) { transform: rotate(1.6deg) translateY(-10px); }
+      .reel-card.visible:hover,
+      .reel-card.visible.is-playing {
+        transform: rotate(0deg) translateY(-6px) scale(1.015);
+        transition-delay: 0ms;
+      }
+    }
+    .reel-card:hover {
+      border-color: rgba(125, 211, 252, 0.55);
+      box-shadow: 0 24px 52px rgba(0, 0, 0, 0.52), 0 0 28px rgba(56, 189, 248, 0.16);
+    }
+    .reel-card.is-playing {
+      border-color: rgba(244, 63, 94, 0.72);
+      box-shadow: 0 24px 54px rgba(0, 0, 0, 0.56), 0 0 32px rgba(244, 63, 94, 0.24);
+    }
+
+    .reel-media {
+      position: relative;
+      width: 100%;
+      border-radius: 18px;
+      overflow: hidden;
+      background: radial-gradient(circle at 50% 35%, #122a54 0%, #050d1e 100%);
+      border: 1px solid rgba(186, 230, 253, 0.14);
+    }
+    .reel-media.is-vertical { aspect-ratio: 9 / 16; }
+    .reel-media.is-wide { aspect-ratio: 16 / 9; }
+
+    .reel-cover {
+      position: absolute;
+      inset: 0;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .reel-poster {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .reel-card:hover .reel-poster { transform: scale(1.045); }
+    .reel-vignette {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(4,9,22,0.32) 0%, rgba(4,9,22,0.12) 45%, rgba(4,9,22,0.72) 100%);
+    }
+    .reel-num {
+      position: absolute;
+      top: 12px; left: 12px; z-index: 2;
+      font-family: "Unbounded", sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ice-bright);
+      background: rgba(5, 13, 30, 0.72);
+      border: 1px solid rgba(147, 197, 253, 0.3);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .reel-tag {
+      position: absolute;
+      top: 12px; right: 12px; z-index: 2;
+      font-size: 11px;
+      font-weight: 700;
+      color: #fff;
+      background: rgba(244, 63, 94, 0.85);
+      padding: 4px 10px;
+      border-radius: 999px;
+      box-shadow: 0 4px 14px rgba(244, 63, 94, 0.4);
+    }
+
+    .play-btn {
+      position: relative;
+      z-index: 3;
+      width: 66px;
+      height: 66px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--crimson) 0%, var(--crimson-dark) 100%);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 0 0 8px rgba(244, 63, 94, 0.22), 0 12px 28px rgba(0, 0, 0, 0.5);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .play-btn svg { width: 26px; height: 26px; fill: currentColor; margin-left: 3px; }
+    .reel-cover:hover .play-btn,
+    .deck-card.pos-0:hover .play-btn {
+      transform: scale(1.1);
+      box-shadow: 0 0 0 12px rgba(244, 63, 94, 0.32), 0 16px 34px rgba(244, 63, 94, 0.5);
+    }
+    .play-hint {
+      position: absolute;
+      bottom: 14px; left: 12px; right: 12px; z-index: 2;
+      text-align: center;
+      font-size: 12px;
+      font-weight: 600;
+      color: rgba(240, 249, 255, 0.9);
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+    }
+
+    .reel-player-slot {
+      position: absolute;
+      inset: 0;
+      display: none;
+      background: #000;
+      z-index: 5;
+    }
+    .reel-card.is-playing .reel-cover { display: none; }
+    .reel-card.is-playing .reel-player-slot { display: block; }
+    .reel-player-slot iframe {
+      width: 100%; height: 100%; border: 0; display: block; background: #000;
+    }
+
+    /* ===== КАСТОМНЫЙ TELEGRAM-ПЛЕЕР ===== */
+    .tg-player {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: #000;
+      overflow: hidden;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tg-player video {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: block;
+      background: #000;
+      cursor: pointer;
+    }
+    .tg-spinner {
+      position: absolute;
+      top: 50%; left: 50%;
+      width: 42px; height: 42px;
+      margin: -21px 0 0 -21px;
+      border-radius: 50%;
+      border: 3px solid rgba(255, 255, 255, 0.22);
+      border-top-color: #fff;
+      animation: tgSpin 0.75s linear infinite;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.18s ease;
+      z-index: 4;
+    }
+    .tg-player.is-loading .tg-spinner { opacity: 1; }
+    @keyframes tgSpin { to { transform: rotate(360deg); } }
+
+    .tg-center-btn {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0.92);
+      width: 58px; height: 58px;
+      border-radius: 50%;
+      border: none;
+      background: rgba(15, 23, 42, 0.62);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.22s ease;
+      z-index: 3;
+    }
+    .tg-center-btn svg { width: 26px; height: 26px; fill: currentColor; }
+    .tg-player.is-paused .tg-center-btn {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translate(-50%, -50%) scale(1);
+    }
+    .tg-player.is-flash .tg-center-btn {
+      opacity: 0.92;
+      transform: translate(-50%, -50%) scale(1.06);
+    }
+    .tg-player.is-loading .tg-center-btn { opacity: 0; }
+
+    .tg-controls {
+      position: absolute;
+      left: 0; right: 0; bottom: 0;
+      padding: 26px 12px 10px;
+      background: linear-gradient(180deg, transparent 0%, rgba(0, 0, 0, 0.45) 45%, rgba(0, 0, 0, 0.84) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      opacity: 1;
+      transform: translateY(0);
+      transition: opacity 0.24s ease, transform 0.24s ease;
+      z-index: 5;
+    }
+    .tg-player.hide-ui .tg-controls {
+      opacity: 0;
+      transform: translateY(6px);
+      pointer-events: none;
+    }
+
+    .tg-progress-wrap {
+      position: relative;
+      height: 18px;
+      display: flex;
+      align-items: center;
+      cursor: pointer;
+      touch-action: none;
+    }
+    .tg-progress-track {
+      position: relative;
+      width: 100%;
+      height: 3.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.26);
+      overflow: visible;
+      transition: height 0.14s ease;
+    }
+    .tg-progress-wrap:hover .tg-progress-track,
+    .tg-progress-wrap.dragging .tg-progress-track { height: 5.5px; }
+    .tg-progress-buf {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 0%;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.34);
+    }
+    .tg-progress-fill {
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 0%;
+      border-radius: 999px;
+      background: #fff;
+    }
+    .tg-progress-thumb {
+      position: absolute;
+      top: 50%;
+      left: 0%;
+      width: 12px; height: 12px;
+      border-radius: 50%;
+      background: #fff;
+      box-shadow: 0 1px 6px rgba(0, 0, 0, 0.65);
+      transform: translate(-50%, -50%) scale(0.85);
+      transition: transform 0.14s ease;
+    }
+    .tg-progress-wrap:hover .tg-progress-thumb,
+    .tg-progress-wrap.dragging .tg-progress-thumb {
+      transform: translate(-50%, -50%) scale(1.15);
+    }
+
+    .tg-row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .tg-group { display: flex; align-items: center; gap: 6px; }
+    .tg-btn {
+      border: none;
+      background: transparent;
+      color: #fff;
+      width: 30px; height: 30px;
+      border-radius: 50%;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: background 0.16s ease, transform 0.12s ease;
+      padding: 0;
+    }
+    .tg-btn:hover { background: rgba(255, 255, 255, 0.16); }
+    .tg-btn:active { transform: scale(0.92); }
+    .tg-btn svg { width: 18px; height: 18px; fill: currentColor; }
+
+    .tg-time {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: rgba(255, 255, 255, 0.92);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
+      white-space: nowrap;
+    }
+    .tg-speed {
+      border: none;
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.16s ease;
+    }
+    .tg-speed:hover { background: rgba(255, 255, 255, 0.28); }
+
+    .reel-meta { padding: 14px 6px 4px; }
+    .reel-meta-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .reel-title { font-size: 17px; font-weight: 800; color: #fff; }
+    .reel-sub { margin-top: 4px; font-size: 13px; color: var(--muted); }
+    .modal-expand-btn {
+      flex-shrink: 0;
+      width: 30px; height: 30px;
+      border-radius: 10px;
+      border: 1px solid rgba(147, 197, 253, 0.25);
+      background: rgba(14, 34, 68, 0.6);
+      color: var(--ice-bright);
+      font-size: 14px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .modal-expand-btn:hover { border-color: var(--crimson); background: rgba(244, 63, 94, 0.2); }
+
+    /* ===== ФИНАЛЬНЫЙ БЛОК И ПОДПИСЬ ===== */
+    .cta-footer {
+      margin: 44px auto 0;
+      padding: 38px 24px;
+      text-align: center;
+      border-radius: 28px;
+      background: linear-gradient(145deg, rgba(14, 32, 64, 0.84) 0%, rgba(8, 17, 36, 0.9) 100%);
+      border: 1px solid rgba(125, 211, 252, 0.26);
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .cta-footer h3 {
+      font-family: "Unbounded", sans-serif;
+      font-size: clamp(20px, 3vw, 30px);
+      font-weight: 800;
+      margin-bottom: 10px;
+    }
+    .cta-footer h3 span { color: var(--crimson); }
+    .cta-footer p { color: var(--muted); max-width: 480px; margin: 0 auto 22px; font-size: 15px; }
+
+    .made-by {
+      margin: 28px auto 76px;
+      width: fit-content;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 9px 18px;
+      border-radius: 999px;
+      background: rgba(9, 20, 42, 0.82);
+      border: 1px solid rgba(147, 197, 253, 0.26);
+      color: #e0f2fe;
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+    .made-by-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--crimson); box-shadow: 0 0 12px var(--crimson); }
+
+    /* ===== МОДАЛЬНОЕ ОКНО ПРОСМОТРА ===== */
+    .video-modal {
+      position: fixed;
+      inset: 0;
+      z-index: 150;
+      background: rgba(3, 7, 18, 0.9);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .video-modal.open { display: flex; }
+    .modal-box {
+      position: relative;
+      width: min(410px, 92vw);
+      aspect-ratio: 9 / 16;
+      max-height: 86vh;
+      border-radius: 22px;
+      overflow: hidden;
+      background: #000;
+      border: 1.5px solid rgba(244, 63, 94, 0.55);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+    }
+    .modal-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .modal-close {
+      position: fixed;
+      top: 18px; right: 18px;
+      width: 44px; height: 44px;
+      border-radius: 50%;
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(12, 24, 48, 0.9);
+      color: #fff;
+      font-size: 22px;
+      cursor: pointer;
+      z-index: 160;
+    }
+    .modal-close:hover { background: var(--crimson); border-color: var(--crimson); }
+
+    /* ===== СУГРОБЫ ВНИЗУ ===== */
+    .snowdrifts {
+      position: fixed;
+      bottom: 0; left: 0; width: 100%; height: 78px;
+      z-index: 2; pointer-events: none;
+    }
+    .snowdrifts svg { width: 100%; height: 100%; display: block; }
+
+    /* ===== АДАПТИВ ДЛЯ ПЛАНШЕТОВ И ТЕЛЕФОНОВ ===== */
+    @media (max-width: 959px) {
+      .hero-grid { grid-template-columns: 1fr; text-align: center; gap: 34px; }
+      .hero-bio { margin-left: auto; margin-right: auto; }
+      .hero-buttons { justify-content: center; }
+      .portfolio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 22px; }
+    }
+    @media (max-width: 640px) {
+      .topbar { backdrop-filter: none; -webkit-backdrop-filter: none; background: rgba(5, 11, 24, 0.94); }
+      .aurora-glow { filter: blur(55px); opacity: 0.25; }
+      .brand-sub, .nav-link, .snow-btn span { display: none; }
+      .hero { padding: 34px 0 28px; }
+      .deck-stage { width: 230px; height: 375px; }
+      .portfolio-grid { grid-template-columns: 1fr; max-width: 390px; margin: 0 auto; gap: 24px; }
+      .reel-card { padding: 12px; }
+    }
+
+    /* Скрытие сторонней плашки хостинга */
+    a[href*="netlify" i],
+    [id*="netlify" i],
+    [class*="netlify" i],
+    iframe[src*="netlify" i] {
+      display: none !important;
+      visibility: hidden !important;
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="preloader" id="preloader">
+    <div class="loader-box">
+      <div class="loader-initials">ИМ<span>.</span></div>
+      <div class="loader-sub">PORTFOLIO</div>
+    </div>
+    <div class="loader-pct" id="loaderPct">0%</div>
+    <div class="loader-caption">Ира Мешич</div>
+  </div>
+
+  <div class="scroll-progress" id="scrollProgress"></div>
+  <div class="avatar-backdrop" style="background-image:url('https://drive.google.com/thumbnail?id=15yNA734bWPQhmcwTFOnAuaBmriNIXw0F&amp;sz=w1600')" aria-hidden="true"></div>
+
+  <div class="aurora-bg" aria-hidden="true">
+    <div class="aurora-glow aurora-a"></div>
+    <div class="aurora-glow aurora-b"></div>
+    <div class="aurora-glow aurora-c"></div>
+  </div>
+
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+
+  <div class="garland-wrap" aria-hidden="true">
+    <svg class="garland-svg" id="garlandSvg" preserveAspectRatio="none"></svg>
+  </div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#">
+        <span class="brand-mark">Ира Мешич<span>.</span></span>
+        <span class="brand-sub">Портфолио</span>
+      </a>
+      <nav class="nav-actions">
+        <a class="nav-link" href="#portfolio">Портфолио</a>
+        <button class="snow-btn" id="snowToggle" type="button" title="Включить или выключить снег">❄️ <span>Снег</span></button>
+        <a class="nav-cta" href="https://t.me/irabeverly" target="_blank" rel="noopener">Написать</a>
+      </nav>
+    </div>
+  </header>
+
+  <div class="page">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-left">
+          <div class="hero-pill">
+            <span class="hero-pill-dot"></span>
+            <span>Моё портфолио • Reels &amp; Монтаж</span>
+          </div>
+          <h1>
+            <span class="accent-ice">ВИДЕО, КОТОРЫЕ</span><br>
+            <span class="accent-red">ДОСМАТРИВАЮТ</span><br>
+            <span>ДО КОНЦА.</span>
+          </h1>
+          <p class="hero-bio">Свежий монтаж, динамика и подача под вашу нишу. Нажмите на любой ролик — он откроется сразу со звуком, а снежинки на фоне можно хватать на нить и кидать друг в друга.</p>
+          <div class="hero-buttons">
+            <a class="btn-primary" href="https://t.me/irabeverly" target="_blank" rel="noopener">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.94 4.66c.29-1.21-.44-1.69-1.24-1.39L2.86 10.15c-1.22.49-1.2 1.18-.22 1.48l4.57 1.43 10.6-6.69c.5-.31.96-.14.58.19l-8.59 7.75-.33 4.82c.48 0 .69-.22.96-.48l2.31-2.24 4.8 3.55c.88.49 1.52.24 1.74-.82l2.62-12.48z"/></svg>
+              <span>Написать в Telegram</span>
+            </a>
+            <a class="btn-secondary" href="#portfolio">Смотреть портфолио ↓</a>
+          </div>
+          <div class="snow-hint">❄️ Совет: зажмите снежинку на фоне — она привяжется нитью, и её можно кинуть в другие снежки</div>
+        </div>
+
+        <div class="deck-wrap">
+          <div class="deck-stage" id="heroDeck"></div>
+          <div class="deck-controls">
+            <button class="deck-arrow" id="deckPrev" type="button" aria-label="Предыдущий">←</button>
+            <div class="deck-dots" id="deckDots"></div>
+            <button class="deck-arrow" id="deckNext" type="button" aria-label="Следующий">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <div class="marquee-item"><span>МОНТАЖ</span><span class="marquee-dot"></span><span>REELS</span><span class="marquee-dot"></span><span>ДИНАМИКА</span><span class="marquee-dot"></span><span>ВИЗУАЛ</span><span class="marquee-dot"></span><span>ПОДАЧА</span><span class="marquee-dot"></span><span>ПОРТФОЛИО</span><span class="marquee-dot"></span></div>
+        <div class="marquee-item"><span>МОНТАЖ</span><span class="marquee-dot"></span><span>REELS</span><span class="marquee-dot"></span><span>ДИНАМИКА</span><span class="marquee-dot"></span><span>ВИЗУАЛ</span><span class="marquee-dot"></span><span>ПОДАЧА</span><span class="marquee-dot"></span><span>ПОРТФОЛИО</span><span class="marquee-dot"></span></div>
+      </div>
+    </div>
+
+    <section class="portfolio-sec" id="portfolio">
+      <div class="container">
+        <div class="sec-head reveal">
+          <div class="sec-kicker">● Избранные ролики (7)</div>
+          <h2>Моё портфолио</h2>
+          <p>Нажмите на любой ролик — видео включится прямо здесь со звуком. Кнопка ⤢ открывает просмотр крупнее.</p>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="reel-card reveal" style="--delay: 0ms"
+         data-embed="videos/1.mp4" data-direct="true" data-poster="https://drive.google.com/thumbnail?id=1i_CU4a1vZ6zwM0dFNM2NjUL0Rkv2cQkp&amp;sz=w1000" data-title="Динамичный монтаж">
+  <div class="reel-media is-vertical">
+    <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Динамичный монтаж">
+      <img class="reel-poster" src="https://drive.google.com/thumbnail?id=1i_CU4a1vZ6zwM0dFNM2NjUL0Rkv2cQkp&amp;sz=w1000" alt="Динамичный монтаж" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+      <div class="reel-vignette"></div>
+      <span class="reel-num">01</span>
+      <span class="reel-tag">Топ-стиль</span>
+      <div class="play-btn" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+      </div>
+      <span class="play-hint">Нажмите, чтобы смотреть</span>
+    </div>
+    <div class="reel-player-slot"></div>
+  </div>
+  <div class="reel-meta">
+    <div class="reel-meta-top">
+      <h3 class="reel-title">Динамичный монтаж</h3>
+      <button class="modal-expand-btn" type="button" title="Открыть крупнее">⤢</button>
+    </div>
+    <p class="reel-sub">Стиль и ритм, удерживающий внимание с первой секунды</p>
+  </div>
+</article>
+<article class="reel-card reveal" style="--delay: 90ms"
+         data-embed="videos/2.mp4" data-direct="true" data-poster="https://drive.google.com/thumbnail?id=1DDs_3Vb8iOv_k3EIdAcNr_RWCMWjZrZT&amp;sz=w1000" data-title="Рилс 02">
+  <div class="reel-media is-vertical">
+    <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рилс 02">
+      <img class="reel-poster" src="https://drive.google.com/thumbnail?id=1DDs_3Vb8iOv_k3EIdAcNr_RWCMWjZrZT&amp;sz=w1000" alt="Рилс 02" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+      <div class="reel-vignette"></div>
+      <span class="reel-num">02</span>
+      <span class="reel-tag">Reels</span>
+      <div class="play-btn" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+      </div>
+      <span class="play-hint">Нажмите, чтобы смотреть</span>
+    </div>
+    <div class="reel-player-slot"></div>
+  </div>
+  <div class="reel-meta">
+    <div class="reel-meta-top">
+      <h3 class="reel-title">Рилс 02</h3>
+      <button class="modal-expand-btn" type="button" title="Открыть крупнее">⤢</button>
+    </div>
+    <p class="reel-sub">Визуальная подача и акценты</p>
+  </div>
+</article>
+<article class="reel-card reveal" style="--delay: 180ms"
+         data-embed="videos/3.mp4" data-direct="true" data-poster="https://drive.google.com/thumbnail?id=1uju9LOzuaXliQYJXZ5LPlcTJC10E01dJ&amp;sz=w1000" data-title="Рилс 03">
+  <div class="reel-media is-vertical">
+    <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рилс 03">
+      <img class="reel-poster" src="https://drive.google.com/thumbnail?id=1uju9LOzuaXliQYJXZ5LPlcTJC10E01dJ&amp;sz=w1000" alt="Рилс 03" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+      <div class="reel-vignette"></div>
+      <span class="reel-num">03</span>
+      <span class="reel-tag">Reels</span>
+      <div class="play-btn" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+      </div>
+      <span class="play-hint">Нажмите, чтобы смотреть</span>
+    </div>
+    <div class="reel-player-slot"></div>
+  </div>
+  <div class="reel-meta">
+    <div class="reel-meta-top">
+      <h3 class="reel-title">Рилс 03</h3>
+      <button class="modal-expand-btn" type="button" title="Открыть крупнее">⤢</button>
+    </div>
+    <p class="reel-sub">Чистый монтаж и работа с кадром</p>
+  </div>
+</article>
+<article class="reel-card reveal" style="--delay: 0ms"
+         data-embed="videos/4.mp4" data-direct="true" data-poster="https://drive.google.com/thumbnail?id=1nq9k97OPf8LjA524OhV2KUL7wO063iDx&amp;sz=w1000" data-title="Рататуй">
+  <div class="reel-media is-vertical">
+    <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рататуй">
+      <img class="reel-poster" src="https://drive.google.com/thumbnail?id=1nq9k97OPf8LjA524OhV2KUL7wO063iDx&amp;sz=w1000" alt="Рататуй" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+      <div class="reel-vignette"></div>
+      <span class="reel-num">04</span>
+      <span class="reel-tag">Креатив</span>
+      <div class="play-btn" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+      </div>
+      <span class="play-hint">Нажмите, чтобы смотреть</span>
+    </div>
+    <div class="reel-player-slot"></div>
+  </div>
+  <div class="reel-meta">
+    <div class="reel-meta-top">
+      <h3 class="reel-title">Рататуй</h3>
+      <button class="modal-expand-btn" type="button" title="Открыть крупнее">⤢</button>
+    </div>
+    <p class="reel-sub">Креативная подача и сторителлинг</p>
+  </div>
+</article>
+<article class="reel-card reveal" style="--delay: 90ms"
+         data-embed="videos/5.mp4" data-direct="true" data-poster="https://drive.google.com/thumbnail?id=14u4GyLvafzvxtpgkd4-8PGfBTqwelV4d&amp;sz=w1000" data-title="Рилс 05">
+  <div class="reel-media is-vertical">
+    <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рилс 05">
+      <img class="reel-poster" src="https://drive.google.com/thumbnail?id=14u4GyLvafzvxtpgkd4-8PGfBTqwelV4d&amp;sz=w1000" alt="Рилс 05" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+      <div class="reel-vignette"></div>
+      <span class="reel-num">05</span>
+      <span class="reel-tag">Reels</span>
+      <div class="play-btn" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+      </div>
+      <span class="play-hint">Нажмите, чтобы смотреть</span>
+    </div>
+    <div class="reel-player-slot"></div>
+  </div>
+  <div class="reel-meta">
+    <div class="reel-meta-top">
+      <h3 class="reel-title">Рилс 05</h3>
+      <button class="modal-expand-btn" type="button" title="Открыть крупнее">⤢</button>
+    </div>
+    <p class="reel-sub">Атмосферный монтаж под тренд</p>
+  </div>
+</article>
+<article class="reel-card reveal" style="--delay: 180ms"
+         data-embed="videos/6.mp4" data-direct="true" data-poster="https://drive.google.com/thumbnail?id=19SvPe1KYhiDpk8B_H5OoLSGeWWKWcuVS&amp;sz=w1000" data-title="Рилс 06">
+  <div class="reel-media is-vertical">
+    <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рилс 06">
+      <img class="reel-poster" src="https://drive.google.com/thumbnail?id=19SvPe1KYhiDpk8B_H5OoLSGeWWKWcuVS&amp;sz=w1000" alt="Рилс 06" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+      <div class="reel-vignette"></div>
+      <span class="reel-num">06</span>
+      <span class="reel-tag">Портфолио</span>
+      <div class="play-btn" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+      </div>
+      <span class="play-hint">Нажмите, чтобы смотреть</span>
+    </div>
+    <div class="reel-player-slot"></div>
+  </div>
+  <div class="reel-meta">
+    <div class="reel-meta-top">
+      <h3 class="reel-title">Рилс 06</h3>
+      <button class="modal-expand-btn" type="button" title="Открыть крупнее">⤢</button>
+    </div>
+    <p class="reel-sub">Подборка кадров и переходов</p>
+  </div>
+</article>
+<article class="reel-card reveal" style="--delay: 0ms"
+         data-embed="videos/7.mp4" data-direct="true" data-poster="https://drive.google.com/thumbnail?id=1ST8GSvHn1ZOIXHwL2beDH80e7vXA_kvL&amp;sz=w1000" data-title="Рилс 07">
+  <div class="reel-media is-vertical">
+    <div class="reel-cover" role="button" tabindex="0" aria-label="Смотреть Рилс 07">
+      <img class="reel-poster" src="https://drive.google.com/thumbnail?id=1ST8GSvHn1ZOIXHwL2beDH80e7vXA_kvL&amp;sz=w1000" alt="Рилс 07" loading="lazy" referrerpolicy="no-referrer" onerror="this.style.display='none'">
+      <div class="reel-vignette"></div>
+      <span class="reel-num">07</span>
+      <span class="reel-tag">Портфолио</span>
+      <div class="play-btn" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>
+      </div>
+      <span class="play-hint">Нажмите, чтобы смотреть</span>
+    </div>
+    <div class="reel-player-slot"></div>
+  </div>
+  <div class="reel-meta">
+    <div class="reel-meta-top">
+      <h3 class="reel-title">Рилс 07</h3>
+      <button class="modal-expand-btn" type="button" title="Открыть крупнее">⤢</button>
+    </div>
+    <p class="reel-sub">Финальная работа из подборки</p>
+  </div>
+</article>
+
+        </div>
+
+        <div class="cta-footer reveal">
+          <h3>Хотите такой же <span>монтаж</span>?</h3>
+          <p>Напишите в Telegram — обсудим идею, формат и сделаем ролики, которые цепляют взгляд.</p>
+          <a class="btn-primary" href="https://t.me/irabeverly" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.94 4.66c.29-1.21-.44-1.69-1.24-1.39L2.86 10.15c-1.22.49-1.2 1.18-.22 1.48l4.57 1.43 10.6-6.69c.5-.31.96-.14.58.19l-8.59 7.75-.33 4.82c.48 0 .69-.22.96-.48l2.31-2.24 4.8 3.55c.88.49 1.52.24 1.74-.82l2.62-12.48z"/></svg>
+            <span>Написать в Telegram</span>
+          </a>
+        </div>
+
+        <div class="made-by">
+          <span class="made-by-dot"></span>
+          <span>By Ира Мешич</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div class="video-modal" id="videoModal" aria-hidden="true">
+    <button class="modal-close" id="modalClose" type="button" aria-label="Закрыть">×</button>
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <div class="snowdrifts" aria-hidden="true">
+    <svg viewBox="0 0 1440 120" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="driftBack" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#7dd3fc" stop-opacity="0.14"/>
+          <stop offset="100%" stop-color="#0ea5e9" stop-opacity="0.01"/>
+        </linearGradient>
+        <linearGradient id="driftFront" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#f0f9ff" stop-opacity="0.18"/>
+          <stop offset="100%" stop-color="#bae6fd" stop-opacity="0.02"/>
+        </linearGradient>
+      </defs>
+      <path d="M0,78 C240,28 460,104 760,62 C1040,22 1260,88 1440,54 L1440,120 L0,120 Z" fill="url(#driftBack)"/>
+      <path d="M0,96 C290,56 580,118 920,76 C1160,46 1320,96 1440,80 L1440,120 L0,120 Z" fill="url(#driftFront)"/>
+    </svg>
+  </div>
+  <script>
+    const REELS_DATA = [{"num":"01","title":"Динамичный монтаж","tag":"Топ-стиль","embed":"videos/1.mp4","poster":"https://drive.google.com/thumbnail?id=1i_CU4a1vZ6zwM0dFNM2NjUL0Rkv2cQkp&sz=w1000","direct":true},{"num":"02","title":"Рилс 02","tag":"Reels","embed":"videos/2.mp4","poster":"https://drive.google.com/thumbnail?id=1DDs_3Vb8iOv_k3EIdAcNr_RWCMWjZrZT&sz=w1000","direct":true},{"num":"03","title":"Рилс 03","tag":"Reels","embed":"videos/3.mp4","poster":"https://drive.google.com/thumbnail?id=1uju9LOzuaXliQYJXZ5LPlcTJC10E01dJ&sz=w1000","direct":true},{"num":"04","title":"Рататуй","tag":"Креатив","embed":"videos/4.mp4","poster":"https://drive.google.com/thumbnail?id=1nq9k97OPf8LjA524OhV2KUL7wO063iDx&sz=w1000","direct":true},{"num":"05","title":"Рилс 05","tag":"Reels","embed":"videos/5.mp4","poster":"https://drive.google.com/thumbnail?id=14u4GyLvafzvxtpgkd4-8PGfBTqwelV4d&sz=w1000","direct":true},{"num":"06","title":"Рилс 06","tag":"Портфолио","embed":"videos/6.mp4","poster":"https://drive.google.com/thumbnail?id=19SvPe1KYhiDpk8B_H5OoLSGeWWKWcuVS&sz=w1000","direct":true},{"num":"07","title":"Рилс 07","tag":"Портфолио","embed":"videos/7.mp4","poster":"https://drive.google.com/thumbnail?id=1ST8GSvHn1ZOIXHwL2beDH80e7vXA_kvL&sz=w1000","direct":true}];
+
+    let snowPausedForVideo = false;
+    function setSnowPausedForVideo(paused) {
+      snowPausedForVideo = !!paused;
+    }
+
+    (function runPreloader() {
+      const pre = document.getElementById('preloader');
+      const pctEl = document.getElementById('loaderPct');
+      let p = 0;
+      const timer = setInterval(() => {
+        p += Math.floor(14 + Math.random() * 20);
+        if (p >= 100) {
+          p = 100;
+          pctEl.textContent = '100%';
+          clearInterval(timer);
+          setTimeout(() => pre.classList.add('done'), 180);
+        } else {
+          pctEl.textContent = p + '%';
+        }
+      }, 55);
+    })();
+
+    const progressEl = document.getElementById('scrollProgress');
+    function updateProgress() {
+      const maxScroll = document.documentElement.scrollHeight - window.innerHeight;
+      const pct = maxScroll > 0 ? (window.scrollY / maxScroll) * 100 : 0;
+      progressEl.style.width = Math.min(100, Math.max(0, pct)) + '%';
+    }
+    window.addEventListener('scroll', updateProgress, { passive: true });
+    updateProgress();
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.classList.add('visible');
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    const SVG_PLAY = '<svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg>';
+    const SVG_PAUSE = '<svg viewBox="0 0 24 24"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg>';
+    const SVG_VOL_ON = '<svg viewBox="0 0 24 24"><path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/></svg>';
+    const SVG_VOL_OFF = '<svg viewBox="0 0 24 24"><path d="M16.5 12c0-1.77-1.02-3.29-2.5-4.03v2.21l2.45 2.45c.03-.2.05-.41.05-.63zm2.5 0c0 .94-.2 1.82-.54 2.64l1.51 1.51C20.63 14.91 21 13.5 21 12c0-4.28-2.99-7.86-7-8.77v2.06c2.89.86 5 3.54 5 6.71zM4.27 3L3 4.27 7.73 9H3v6h4l5 5v-6.73l4.25 4.25c-.67.52-1.42.93-2.25 1.18v2.06c1.38-.31 2.63-.95 3.69-1.81L19.73 21 21 19.73l-9-9L4.27 3zM12 4L9.91 6.09 12 8.18V4z"/></svg>';
+    const SVG_FS = '<svg viewBox="0 0 24 24"><path d="M7 14H5v5h5v-2H7v-3zm-2-4h2V7h3V5H5v5zm12 7h-3v2h5v-5h-2v3zM14 5v2h3v3h2V5h-5z"/></svg>';
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return '0:00';
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return m + ':' + (s < 10 ? '0' : '') + s;
+    }
+
+    function createTelegramPlayer(src, posterUrl) {
+      const wrap = document.createElement('div');
+      wrap.className = 'tg-player is-loading';
+
+      const v = document.createElement('video');
+      v.src = src;
+      if (posterUrl) v.poster = posterUrl;
+      v.playsInline = true;
+      v.setAttribute('playsinline', '');
+      v.setAttribute('webkit-playsinline', '');
+      v.preload = 'auto';
+
+      const spinner = document.createElement('div');
+      spinner.className = 'tg-spinner';
+
+      const centerBtn = document.createElement('button');
+      centerBtn.type = 'button';
+      centerBtn.className = 'tg-center-btn';
+      centerBtn.setAttribute('aria-label', 'Пауза / Воспроизвести');
+      centerBtn.innerHTML = SVG_PLAY;
+
+      const controls = document.createElement('div');
+      controls.className = 'tg-controls';
+      controls.innerHTML =
+        '<div class="tg-progress-wrap">' +
+        '  <div class="tg-progress-track">' +
+        '    <div class="tg-progress-buf"></div>' +
+        '    <div class="tg-progress-fill"></div>' +
+        '    <div class="tg-progress-thumb"></div>' +
+        '  </div>' +
+        '</div>' +
+        '<div class="tg-row">' +
+        '  <div class="tg-group">' +
+        '    <button type="button" class="tg-btn tg-play" aria-label="Пауза">' + SVG_PAUSE + '</button>' +
+        '    <span class="tg-time">0:00 / 0:00</span>' +
+        '  </div>' +
+        '  <div class="tg-group">' +
+        '    <button type="button" class="tg-speed" title="Скорость">1x</button>' +
+        '    <button type="button" class="tg-btn tg-mute" aria-label="Звук">' + SVG_VOL_ON + '</button>' +
+        '    <button type="button" class="tg-btn tg-fs" aria-label="На весь экран">' + SVG_FS + '</button>' +
+        '  </div>' +
+        '</div>';
+
+      wrap.appendChild(v);
+      wrap.appendChild(spinner);
+      wrap.appendChild(centerBtn);
+      wrap.appendChild(controls);
+
+      const progWrap = controls.querySelector('.tg-progress-wrap');
+      const progBuf = controls.querySelector('.tg-progress-buf');
+      const progFill = controls.querySelector('.tg-progress-fill');
+      const progThumb = controls.querySelector('.tg-progress-thumb');
+      const playBtn = controls.querySelector('.tg-play');
+      const timeEl = controls.querySelector('.tg-time');
+      const speedBtn = controls.querySelector('.tg-speed');
+      const muteBtn = controls.querySelector('.tg-mute');
+      const fsBtn = controls.querySelector('.tg-fs');
+
+      const speeds = [1, 1.5, 2];
+      let speedIdx = 0;
+      let hideTimer = null;
+      let flashTimer = null;
+      let dragging = false;
+
+      function scheduleHide() {
+        clearTimeout(hideTimer);
+        wrap.classList.remove('hide-ui');
+        if (!v.paused && !dragging) {
+          hideTimer = setTimeout(() => wrap.classList.add('hide-ui'), 2200);
+        }
+      }
+
+      function flashCenter(iconSvg) {
+        clearTimeout(flashTimer);
+        centerBtn.innerHTML = iconSvg;
+        wrap.classList.add('is-flash');
+        flashTimer = setTimeout(() => wrap.classList.remove('is-flash'), 340);
+      }
+
+      function syncPlayState() {
+        if (v.paused) {
+          wrap.classList.add('is-paused');
+          wrap.classList.remove('hide-ui');
+          playBtn.innerHTML = SVG_PLAY;
+          centerBtn.innerHTML = SVG_PLAY;
+          clearTimeout(hideTimer);
+          setSnowPausedForVideo(false);
+        } else {
+          wrap.classList.remove('is-paused');
+          playBtn.innerHTML = SVG_PAUSE;
+          setSnowPausedForVideo(true);
+          scheduleHide();
+        }
+      }
+
+      function togglePlay() {
+        if (v.paused) {
+          const pr = v.play();
+          if (pr && pr.catch) pr.catch(() => {});
+          flashCenter(SVG_PLAY);
+        } else {
+          v.pause();
+          flashCenter(SVG_PAUSE);
+        }
+      }
+
+      function updateProgressUi() {
+        const dur = v.duration || 0;
+        const cur = v.currentTime || 0;
+        const pct = dur > 0 ? Math.min(100, Math.max(0, (cur / dur) * 100)) : 0;
+        progFill.style.width = pct + '%';
+        progThumb.style.left = pct + '%';
+        timeEl.textContent = fmtTime(cur) + ' / ' + fmtTime(dur);
+        if (dur > 0 && v.buffered && v.buffered.length > 0) {
+          const end = v.buffered.end(v.buffered.length - 1);
+          progBuf.style.width = Math.min(100, (end / dur) * 100) + '%';
+        }
+      }
+
+      function seekByClientX(clientX) {
+        const rect = progWrap.getBoundingClientRect();
+        const ratio = Math.min(1, Math.max(0, (clientX - rect.left) / Math.max(1, rect.width)));
+        if (v.duration && isFinite(v.duration)) {
+          v.currentTime = ratio * v.duration;
+          updateProgressUi();
+        }
+      }
+
+      v.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+      centerBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+      playBtn.addEventListener('click', (e) => { e.stopPropagation(); togglePlay(); });
+      controls.addEventListener('click', (e) => { e.stopPropagation(); scheduleHide(); });
+
+      wrap.addEventListener('pointermove', () => {
+        if (!v.paused) scheduleHide();
+      }, { passive: true });
+
+      progWrap.addEventListener('pointerdown', (e) => {
+        e.stopPropagation();
+        dragging = true;
+        progWrap.classList.add('dragging');
+        if (progWrap.setPointerCapture) progWrap.setPointerCapture(e.pointerId);
+        seekByClientX(e.clientX);
+        scheduleHide();
+      });
+      progWrap.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        e.stopPropagation();
+        seekByClientX(e.clientX);
+      });
+      function endDrag(e) {
+        if (!dragging) return;
+        e.stopPropagation();
+        dragging = false;
+        progWrap.classList.remove('dragging');
+        scheduleHide();
+      }
+      progWrap.addEventListener('pointerup', endDrag);
+      progWrap.addEventListener('pointercancel', endDrag);
+
+      speedBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        speedIdx = (speedIdx + 1) % speeds.length;
+        v.playbackRate = speeds[speedIdx];
+        speedBtn.textContent = speeds[speedIdx] + 'x';
+        scheduleHide();
+      });
+
+      muteBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        v.muted = !v.muted;
+        muteBtn.innerHTML = v.muted ? SVG_VOL_OFF : SVG_VOL_ON;
+        scheduleHide();
+      });
+
+      fsBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (document.fullscreenElement) {
+          document.exitFullscreen().catch(() => {});
+        } else if (wrap.requestFullscreen) {
+          wrap.requestFullscreen().catch(() => {});
+        } else if (v.webkitEnterFullscreen) {
+          v.webkitEnterFullscreen();
+        }
+      });
+
+      v.addEventListener('waiting', () => wrap.classList.add('is-loading'));
+      v.addEventListener('canplay', () => wrap.classList.remove('is-loading'));
+      v.addEventListener('playing', () => { wrap.classList.remove('is-loading'); syncPlayState(); });
+      v.addEventListener('pause', syncPlayState);
+      v.addEventListener('ended', () => { v.currentTime = 0; syncPlayState(); });
+      v.addEventListener('loadedmetadata', updateProgressUi);
+      v.addEventListener('timeupdate', () => { if (!dragging) updateProgressUi(); });
+      v.addEventListener('progress', updateProgressUi);
+
+      const playPromise = v.play();
+      if (playPromise && playPromise.catch) {
+        playPromise.catch(() => {
+          wrap.classList.remove('is-loading');
+          syncPlayState();
+        });
+      }
+      return wrap;
+    }
+
+    function createPlayerNode(embed, direct, posterUrl) {
+      if (direct) {
+        return createTelegramPlayer(embed, posterUrl);
+      }
+      setSnowPausedForVideo(true);
+      const ifr = document.createElement('iframe');
+      ifr.src = embed;
+      ifr.allow = 'autoplay; fullscreen; picture-in-picture';
+      ifr.allowFullscreen = true;
+      return ifr;
+    }
+
+    let activeCard = null;
+    function stopInlineVideo() {
+      if (!activeCard) return;
+      activeCard.classList.remove('is-playing');
+      const slot = activeCard.querySelector('.reel-player-slot');
+      if (slot) {
+        const vid = slot.querySelector('video');
+        if (vid) { try { vid.pause(); vid.removeAttribute('src'); vid.load(); } catch(e) {} }
+        slot.innerHTML = '';
+      }
+      activeCard = null;
+      setSnowPausedForVideo(false);
+    }
+
+    function playInlineCard(card) {
+      if (activeCard === card) return;
+      stopInlineVideo();
+      const embed = card.dataset.embed;
+      const direct = card.dataset.direct === 'true';
+      const posterUrl = card.dataset.poster || '';
+      const slot = card.querySelector('.reel-player-slot');
+      if (!embed || !slot) return;
+      slot.innerHTML = '';
+      slot.appendChild(createPlayerNode(embed, direct, posterUrl));
+      card.classList.add('is-playing');
+      activeCard = card;
+    }
+
+    const modal = document.getElementById('videoModal');
+    const modalBox = document.getElementById('modalBox');
+    function openVideoModal(embed, direct, posterUrl) {
+      stopInlineVideo();
+      modalBox.innerHTML = '';
+      modalBox.appendChild(createPlayerNode(embed, direct, posterUrl || ''));
+      modal.classList.add('open');
+      modal.setAttribute('aria-hidden', 'false');
+    }
+    function closeVideoModal() {
+      const vid = modalBox.querySelector('video');
+      if (vid) { try { vid.pause(); vid.removeAttribute('src'); vid.load(); } catch(e) {} }
+      modal.classList.remove('open');
+      modal.setAttribute('aria-hidden', 'true');
+      modalBox.innerHTML = '';
+      setSnowPausedForVideo(false);
+    }
+    document.getElementById('modalClose').addEventListener('click', closeVideoModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeVideoModal(); });
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeVideoModal(); });
+
+    document.querySelectorAll('.reel-card').forEach(card => {
+      const cover = card.querySelector('.reel-cover');
+      const expandBtn = card.querySelector('.modal-expand-btn');
+      if (cover) {
+        cover.addEventListener('click', () => playInlineCard(card));
+        cover.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); playInlineCard(card); }
+        });
+      }
+      if (expandBtn) {
+        expandBtn.addEventListener('click', () => {
+          openVideoModal(card.dataset.embed, card.dataset.direct === 'true', card.dataset.poster || '');
+        });
+      }
+    });
+
+    (function initHeroDeck() {
+      const stage = document.getElementById('heroDeck');
+      const dotsWrap = document.getElementById('deckDots');
+      const items = REELS_DATA.slice(0, 4);
+      if (!items.length) return;
+
+      let idx = 0;
+      const cards = [];
+      const dots = [];
+
+      items.forEach((item, i) => {
+        const el = document.createElement('div');
+        el.className = 'deck-card';
+        el.innerHTML =
+          (item.poster ? `<img src="${item.poster}" alt="${item.title}" referrerpolicy="no-referrer" onerror="this.style.display='none'">` : '') +
+          `<div class="reel-vignette"></div>` +
+          `<span class="reel-num">${item.num}</span>` +
+          (item.tag ? `<span class="reel-tag">${item.tag}</span>` : '') +
+          `<div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:3;">` +
+          `  <div class="play-btn"><svg viewBox="0 0 24 24"><path d="M8 5.14v14l11-7-11-7z"/></svg></div>` +
+          `</div>` +
+          `<div class="deck-card-label">${item.title}</div>`;
+        el.addEventListener('click', () => {
+          if (i === idx) openVideoModal(item.embed, item.direct, item.poster);
+          else { idx = i; render(); }
+        });
+        stage.appendChild(el);
+        cards.push(el);
+
+        const d = document.createElement('button');
+        d.type = 'button';
+        d.className = 'deck-dot';
+        d.addEventListener('click', () => { idx = i; render(); });
+        dotsWrap.appendChild(d);
+        dots.push(d);
+      });
+
+      function render() {
+        const n = items.length;
+        cards.forEach((c, i) => {
+          c.classList.remove('pos-0', 'pos-1', 'pos-2', 'pos-hidden');
+          const diff = (i - idx + n) % n;
+          if (diff === 0) c.classList.add('pos-0');
+          else if (diff === 1) c.classList.add('pos-1');
+          else if (diff === n - 1) c.classList.add('pos-2');
+          else c.classList.add('pos-hidden');
+        });
+        dots.forEach((d, i) => d.classList.toggle('active', i === idx));
+      }
+      document.getElementById('deckPrev').addEventListener('click', () => {
+        idx = (idx - 1 + items.length) % items.length; render();
+      });
+      document.getElementById('deckNext').addEventListener('click', () => {
+        idx = (idx + 1) % items.length; render();
+      });
+      render();
+    })();
+
+    function buildGarland() {
+      const svg = document.getElementById('garlandSvg');
+      const w = Math.max(window.innerWidth, 320);
+      svg.setAttribute('viewBox', `0 0 ${w} 42`);
+      const colors = ['#7dd3fc', '#f43f5e', '#e0f2fe', '#38bdf8', '#fb7185'];
+      const span = w < 520 ? 120 : 165;
+      const arcs = Math.ceil(w / span);
+      let d = 'M 0 2', bulbs = '', bi = 0;
+      for (let i = 0; i < arcs; i++) {
+        const x1 = i * span, x2 = Math.min(w, (i + 1) * span), mx = (x1 + x2) / 2, sag = 20;
+        d += ` Q ${mx} ${sag} ${x2} 2`;
+        for (let b = 1; b <= 3; b++) {
+          const t = b / 4, omt = 1 - t;
+          const bx = omt * omt * x1 + 2 * omt * t * mx + t * t * x2;
+          const by = omt * omt * 2 + 2 * omt * t * sag + t * t * 2 + 3;
+          const col = colors[bi % colors.length];
+          const dur = (1.8 + (bi % 4) * 0.5).toFixed(2);
+          const del = ((bi * 0.41) % 2.2).toFixed(2);
+          bi++;
+          bulbs += `<g class="bulb" style="--dur:${dur}s;--del:${del}s">
+            <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="7" fill="${col}" opacity="0.22"/>
+            <circle cx="${bx.toFixed(1)}" cy="${by.toFixed(1)}" r="2.3" fill="${col}"/>
+          </g>`;
+        }
+      }
+      svg.innerHTML = `<path class="garland-wire" d="${d}"/>${bulbs}`;
+    }
+    buildGarland();
+    window.addEventListener('resize', buildGarland);
+    (function initInteractiveSnow() {
+      const canvas = document.getElementById('snow-canvas');
+      const ctx = canvas.getContext('2d');
+      const toggleBtn = document.getElementById('snowToggle');
+
+      let enabled = true, w = 0, h = 0, dpr = 1;
+      let rectLeft = 0, rectTop = 0;
+      let flakes = [], bursts = [], snowballs = [];
+      let grabbedBall = null;
+      let lastTime = performance.now(), elapsed = 0;
+
+      const ptr = { x: 0, y: 0, prevX: 0, prevY: 0, vx: 0, vy: 0, down: false, id: null };
+
+      function makeDotSprite() {
+        const c = document.createElement('canvas');
+        c.width = 32; c.height = 32;
+        const g = c.getContext('2d');
+        const gr = g.createRadialGradient(16, 16, 0, 16, 16, 15);
+        gr.addColorStop(0, 'rgba(255,255,255,1)');
+        gr.addColorStop(0.45, 'rgba(186,230,253,0.65)');
+        gr.addColorStop(1, 'rgba(186,230,253,0)');
+        g.fillStyle = gr;
+        g.fillRect(0, 0, 32, 32);
+        return c;
+      }
+      function makeCrystalSprite() {
+        const c = document.createElement('canvas');
+        c.width = 36; c.height = 36;
+        const g = c.getContext('2d');
+        g.translate(18, 18);
+        g.strokeStyle = 'rgba(224,242,254,0.95)';
+        g.lineWidth = 1.6; g.lineCap = 'round';
+        g.beginPath();
+        const r = 13;
+        for (let i = 0; i < 3; i++) {
+          const a = (i * Math.PI) / 3, cs = Math.cos(a), sn = Math.sin(a);
+          g.moveTo(-cs * r, -sn * r); g.lineTo(cs * r, sn * r);
+          const bd = r * 0.56, bl = r * 0.34;
+          for (const dir of [-1, 1]) {
+            const bx = dir * cs * bd, by = dir * sn * bd;
+            g.moveTo(bx, by); g.lineTo(bx + dir * Math.cos(a + 0.55) * bl, by + dir * Math.sin(a + 0.55) * bl);
+            g.moveTo(bx, by); g.lineTo(bx + dir * Math.cos(a - 0.55) * bl, by + dir * Math.sin(a - 0.55) * bl);
+          }
+        }
+        g.stroke();
+        return c;
+      }
+      const dotSprite = makeDotSprite();
+      const crystalSprite = makeCrystalSprite();
+
+      function makeFlake(randomY, layer) {
+        const baseVy = layer === 0 ? (18 + Math.random() * 14)
+                : layer === 1 ? (32 + Math.random() * 20) : (48 + Math.random() * 22);
+        return {
+          layer,
+          crystal: layer === 2 && Math.random() < 0.38,
+          x: Math.random() * (w || document.documentElement.clientWidth),
+          y: randomY ? Math.random() * (h || window.innerHeight) : -14 - Math.random() * 40,
+          vy: baseVy,
+          size: layer === 0 ? (5 + Math.random() * 4) : layer === 1 ? (8 + Math.random() * 5) : (12 + Math.random() * 7),
+          swayAmp: 8 + layer * 7 + Math.random() * 8,
+          swaySpd: 0.7 + Math.random() * 0.9,
+          phase: Math.random() * Math.PI * 2,
+          angle: Math.random() * Math.PI * 2,
+          rotSpd: (Math.random() < 0.5 ? -1 : 1) * (0.4 + Math.random() * 0.8),
+          alpha: layer === 0 ? (0.30 + Math.random() * 0.2) : layer === 1 ? (0.50 + Math.random() * 0.25) : (0.72 + Math.random() * 0.26)
+        };
+      }
+
+      function spawnBurst(bx, by, count, power) {
+        if (!enabled || snowPausedForVideo) return;
+        const n = count || 12;
+        const p = power || 160;
+        for (let i = 0; i < n; i++) {
+          const ang = Math.random() * Math.PI * 2;
+          const spd = p * (0.35 + Math.random() * 0.95);
+          bursts.push({
+            x: bx, y: by,
+            vx: Math.cos(ang) * spd,
+            vy: Math.sin(ang) * spd - 35,
+            size: 5 + Math.random() * 7,
+            life: 1,
+            red: Math.random() < 0.18
+          });
+        }
+      }
+
+      function createSnowball(x, y, startR) {
+        const restLen = 52;
+        const ball = {
+          x, y,
+          vx: 0, vy: 0,
+          r: startR || 7,
+          targetR: 13 + Math.random() * 3,
+          tethered: true,
+          restLen,
+          maxLen: restLen + 48,
+          idleTime: 0,
+          life: 1,
+          fading: false,
+          trail: []
+        };
+        snowballs.push(ball);
+        const freeBalls = snowballs.filter(b => !b.tethered && !b.fading);
+        if (freeBalls.length > 14) {
+          freeBalls[0].fading = true;
+        }
+        return ball;
+      }
+
+      function releaseGrabbed() {
+        if (grabbedBall) {
+          grabbedBall.tethered = false;
+          grabbedBall.idleTime = 0;
+          spawnBurst(ptr.x, ptr.y, 6, 95);
+          grabbedBall = null;
+        }
+        ptr.down = false;
+        ptr.id = null;
+        ptr.vx = 0;
+        ptr.vy = 0;
+        document.body.style.userSelect = '';
+      }
+
+      function resize() {
+        const rect = canvas.getBoundingClientRect();
+        if (rect.width < 1 || rect.height < 1) return;
+        dpr = Math.min(window.devicePixelRatio || 1, 2);
+        w = rect.width;
+        h = rect.height;
+        rectLeft = rect.left;
+        rectTop = rect.top;
+        canvas.width = Math.round(w * dpr);
+        canvas.height = Math.round(h * dpr);
+        ctx.setTransform(canvas.width / w, 0, 0, canvas.height / h, 0, 0);
+
+        const targetCount = w < 640 ? 48 : 115;
+        while (flakes.length < targetCount) flakes.push(makeFlake(true, flakes.length % 3));
+        if (flakes.length > targetCount) flakes.length = targetCount;
+      }
+
+      function syncPointerCoords(e) {
+        ptr.x = e.clientX - rectLeft;
+        ptr.y = e.clientY - rectTop;
+      }
+
+      window.addEventListener('pointerdown', (e) => {
+        if (!enabled || snowPausedForVideo) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        if (e.target.closest('a, button, input, .reel-card, .deck-card, .video-modal, .tg-player, .topbar')) return;
+
+        const rect = canvas.getBoundingClientRect();
+        if (Math.abs(rect.width - w) > 0.5 || Math.abs(rect.height - h) > 0.5) resize();
+        else { rectLeft = rect.left; rectTop = rect.top; }
+
+        syncPointerCoords(e);
+        ptr.prevX = ptr.x;
+        ptr.prevY = ptr.y;
+        ptr.vx = 0;
+        ptr.vy = 0;
+        ptr.down = true;
+        ptr.id = e.pointerId;
+        if (e.pointerType === 'mouse') document.body.style.userSelect = 'none';
+
+        let catchBall = null, bestBallDist = 54;
+        for (const b of snowballs) {
+          const d = Math.hypot(b.x - ptr.x, b.y - ptr.y);
+          if (d < bestBallDist) { bestBallDist = d; catchBall = b; }
+        }
+        if (catchBall) {
+          catchBall.tethered = true;
+          catchBall.fading = false;
+          catchBall.life = 1;
+          catchBall.idleTime = 0;
+          grabbedBall = catchBall;
+          return;
+        }
+
+        let bestIdx = -1, bestDist = 95;
+        for (let i = 0; i < flakes.length; i++) {
+          const d = Math.hypot(flakes[i].x - ptr.x, flakes[i].y - ptr.y);
+          if (d < bestDist) { bestDist = d; bestIdx = i; }
+        }
+        if (bestIdx >= 0) {
+          const f = flakes[bestIdx];
+          grabbedBall = createSnowball(f.x, f.y, Math.max(6, f.size * 0.55));
+          flakes[bestIdx] = makeFlake(false, f.layer);
+        } else {
+          grabbedBall = createSnowball(ptr.x, ptr.y + 42, 6);
+        }
+        spawnBurst(grabbedBall.x, grabbedBall.y, 7, 90);
+      });
+
+      window.addEventListener('pointermove', (e) => {
+        if (!ptr.down) return;
+        if (ptr.id !== null && e.pointerId !== ptr.id) return;
+        syncPointerCoords(e);
+      }, { passive: true });
+
+      window.addEventListener('pointerup', (e) => {
+        if (ptr.id !== null && e.pointerId !== ptr.id) return;
+        releaseGrabbed();
+      });
+      window.addEventListener('pointercancel', releaseGrabbed);
+      window.addEventListener('blur', releaseGrabbed);
+
+      function drawTether(x1, y1, b) {
+        const x2 = b.x, y2 = b.y;
+        const dist = Math.hypot(x2 - x1, y2 - y1);
+        const stretch = Math.max(0, dist - b.restLen);
+        const tension = Math.min(1, stretch / (b.maxLen - b.restLen));
+        const sag = dist < b.restLen ? (b.restLen - dist) * 0.5 : 0;
+        const mx = (x1 + x2) * 0.5;
+        const my = (y1 + y2) * 0.5 + sag;
+
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.quadraticCurveTo(mx, my, x2, y2);
+        ctx.strokeStyle = tension > 0.45
+          ? `rgba(244, 63, 94, ${(0.28 + tension * 0.44).toFixed(2)})`
+          : `rgba(125, 211, 252, 0.36)`;
+        ctx.lineWidth = 4.5;
+        ctx.stroke();
+
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.quadraticCurveTo(mx, my, x2, y2);
+        ctx.strokeStyle = tension > 0.55 ? 'rgba(255, 228, 236, 0.96)' : 'rgba(224, 242, 254, 0.92)';
+        ctx.lineWidth = 1.6;
+        ctx.stroke();
+
+        ctx.fillStyle = '#e0f2fe';
+        ctx.beginPath();
+        ctx.arc(x1, y1, 3.0, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function drawSnowball(b) {
+        if (b.trail.length > 1) {
+          ctx.save();
+          for (let i = 1; i < b.trail.length; i++) {
+            const p0 = b.trail[i - 1], p1 = b.trail[i];
+            const k = i / b.trail.length;
+            ctx.strokeStyle = `rgba(186, 230, 253, ${(k * 0.38 * b.life).toFixed(3)})`;
+            ctx.lineWidth = b.r * 1.15 * k;
+            ctx.lineCap = 'round';
+            ctx.beginPath();
+            ctx.moveTo(p0.x, p0.y);
+            ctx.lineTo(p1.x, p1.y);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        ctx.save();
+        ctx.globalAlpha = b.life;
+        ctx.shadowColor = b.tethered ? 'rgba(125, 211, 252, 0.85)' : 'rgba(186, 230, 253, 0.5)';
+        ctx.shadowBlur = b.tethered ? 18 : 10;
+
+        const gr = ctx.createRadialGradient(
+          b.x - b.r * 0.32, b.y - b.r * 0.32, b.r * 0.12,
+          b.x, b.y, b.r
+        );
+        gr.addColorStop(0, '#ffffff');
+        gr.addColorStop(0.55, '#e0f2fe');
+        gr.addColorStop(1, '#7dd3fc');
+        ctx.fillStyle = gr;
+        ctx.beginPath();
+        ctx.arc(b.x, b.y, b.r, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      function frame(now) {
+        requestAnimationFrame(frame);
+
+        if (snowPausedForVideo) {
+          if (grabbedBall) releaseGrabbed();
+          if (canvas.style.opacity !== '0') canvas.style.opacity = '0';
+          lastTime = now;
+          return;
+        }
+        if (canvas.style.opacity !== '1') canvas.style.opacity = '1';
+
+        if (!enabled || document.hidden) { lastTime = now; return; }
+        const dt = Math.min(0.05, Math.max(0.001, (now - lastTime) / 1000));
+        lastTime = now; elapsed += dt;
+
+        if (ptr.down) {
+          const rawVx = Math.max(-1650, Math.min(1650, (ptr.x - ptr.prevX) / dt));
+          const rawVy = Math.max(-1650, Math.min(1650, (ptr.y - ptr.prevY) / dt));
+          ptr.vx = ptr.vx * 0.55 + rawVx * 0.45;
+          ptr.vy = ptr.vy * 0.55 + rawVy * 0.45;
+          ptr.prevX = ptr.x;
+          ptr.prevY = ptr.y;
+        } else {
+          ptr.vx = 0;
+          ptr.vy = 0;
+        }
+
+        const wind = Math.sin(elapsed * 0.4) * 14 + Math.sin(elapsed * 0.9) * 5;
+        ctx.clearRect(0, 0, w, h);
+
+        const subSteps = 4;
+        const sdt = dt / subSteps;
+        const floorY = h - 18;
+        const MAX_SPEED = 1650;
+
+        for (let s = 0; s < subSteps; s++) {
+          for (const b of snowballs) {
+            b.r += (b.targetR - b.r) * Math.min(1, sdt * 14);
+
+            if (b.tethered) {
+              const dx = ptr.x - b.x;
+              const dy = ptr.y - b.y;
+              const dist = Math.hypot(dx, dy) || 0.001;
+              let ax = 0, ay = 740;
+
+              if (dist > b.restLen) {
+                const nx = dx / dist, ny = dy / dist;
+                const stretch = dist - b.restLen;
+                const springForce = stretch * 135;
+                ax += nx * springForce;
+                ay += ny * springForce;
+
+                const rvx = b.vx - ptr.vx;
+                const rvy = b.vy - ptr.vy;
+                const rv = rvx * nx + rvy * ny;
+                ax -= nx * rv * 5.2;
+                ay -= ny * rv * 5.2;
+              }
+
+              b.vx += ax * sdt;
+              b.vy += ay * sdt;
+              const drag = Math.exp(-0.35 * sdt);
+              b.vx *= drag;
+              b.vy *= drag;
+
+              const spd = Math.hypot(b.vx, b.vy);
+              if (spd > MAX_SPEED) {
+                const k = MAX_SPEED / spd;
+                b.vx *= k; b.vy *= k;
+              }
+
+              b.x += b.vx * sdt;
+              b.y += b.vy * sdt;
+
+              const cdx = b.x - ptr.x;
+              const cdy = b.y - ptr.y;
+              const cdist = Math.hypot(cdx, cdy);
+              if (cdist > b.maxLen && cdist > 0.001) {
+                const cnx = cdx / cdist;
+                const cny = cdy / cdist;
+                b.x = ptr.x + cnx * b.maxLen;
+                b.y = ptr.y + cny * b.maxLen;
+                const relOut = (b.vx - ptr.vx) * cnx + (b.vy - ptr.vy) * cny;
+                if (relOut > 0) {
+                  b.vx -= relOut * cnx;
+                  b.vy -= relOut * cny;
+                }
+              }
+              if (b.y > floorY - b.r) b.y = floorY - b.r;
+            } else {
+              b.vy += 1080 * sdt;
+              const airDrag = Math.exp(-0.22 * sdt);
+              b.vx *= airDrag;
+              b.vy *= airDrag;
+
+              const spd = Math.hypot(b.vx, b.vy);
+              if (spd > MAX_SPEED) {
+                const k = MAX_SPEED / spd;
+                b.vx *= k; b.vy *= k;
+              }
+
+              b.x += b.vx * sdt;
+              b.y += b.vy * sdt;
+
+              if (b.x < b.r) {
+                b.x = b.r;
+                if (Math.abs(b.vx) > 120) spawnBurst(b.x, b.y, 6, Math.min(190, Math.abs(b.vx) * 0.35));
+                b.vx = Math.abs(b.vx) * 0.72;
+              } else if (b.x > w - b.r) {
+                b.x = w - b.r;
+                if (Math.abs(b.vx) > 120) spawnBurst(b.x, b.y, 6, Math.min(190, Math.abs(b.vx) * 0.35));
+                b.vx = -Math.abs(b.vx) * 0.72;
+              }
+
+              if (b.y < b.r) {
+                b.y = b.r;
+                b.vy = Math.abs(b.vy) * 0.6;
+              } else if (b.y > floorY - b.r) {
+                b.y = floorY - b.r;
+                const impact = Math.abs(b.vy);
+                if (impact > 150) {
+                  spawnBurst(b.x, floorY, Math.min(16, 5 + Math.floor(impact / 95)), Math.min(230, impact * 0.4));
+                  b.vy = -impact * 0.56;
+                  b.vx *= 0.88;
+                } else {
+                  b.vy = 0;
+                  b.vx *= Math.exp(-3.2 * sdt);
+                }
+              }
+            }
+          }
+
+          for (let i = 0; i < snowballs.length; i++) {
+            for (let j = i + 1; j < snowballs.length; j++) {
+              const a = snowballs[i], b = snowballs[j];
+              const dx = b.x - a.x, dy = b.y - a.y;
+              const dist = Math.hypot(dx, dy);
+              const minDist = a.r + b.r;
+              if (dist > 0.001 && dist < minDist) {
+                const nx = dx / dist, ny = dy / dist;
+                const overlap = minDist - dist;
+
+                if (a.tethered && !b.tethered) {
+                  b.x += nx * overlap; b.y += ny * overlap;
+                } else if (b.tethered && !a.tethered) {
+                  a.x -= nx * overlap; a.y -= ny * overlap;
+                } else {
+                  a.x -= nx * overlap * 0.5; a.y -= ny * overlap * 0.5;
+                  b.x += nx * overlap * 0.5; b.y += ny * overlap * 0.5;
+                }
+
+                const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+                const velAlong = rvx * nx + rvy * ny;
+                if (velAlong < 0) {
+                  const restitution = 0.88;
+                  const impactSpeed = Math.abs(velAlong);
+                  if (a.tethered && !b.tethered) {
+                    const imp = -(1 + restitution) * velAlong;
+                    b.vx += imp * nx; b.vy += imp * ny;
+                    a.vx -= imp * 0.25 * nx; a.vy -= imp * 0.25 * ny;
+                  } else if (b.tethered && !a.tethered) {
+                    const imp = -(1 + restitution) * velAlong;
+                    a.vx -= imp * nx; a.vy -= imp * ny;
+                    b.vx += imp * 0.25 * nx; b.vy += imp * 0.25 * ny;
+                  } else {
+                    const imp = -(1 + restitution) * velAlong * 0.5;
+                    a.vx -= imp * nx; a.vy -= imp * ny;
+                    b.vx += imp * nx; b.vy += imp * ny;
+                  }
+                  a.idleTime = 0; b.idleTime = 0;
+                  a.fading = false; b.fading = false;
+                  if (impactSpeed > 70) {
+                    spawnBurst((a.x + b.x) * 0.5, (a.y + b.y) * 0.5,
+                      Math.min(16, 6 + Math.floor(impactSpeed / 80)),
+                      Math.min(220, impactSpeed * 0.45));
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        for (let i = 0; i < flakes.length; i++) {
+          const f = flakes[i];
+          f.phase += f.swaySpd * dt;
+          f.angle += f.rotSpd * dt;
+          f.x += (Math.sin(f.phase) * f.swayAmp + wind * (0.4 + f.layer * 0.35)) * dt;
+          f.y += f.vy * dt;
+
+          if (f.y > h + 20) { flakes[i] = makeFlake(false, f.layer); continue; }
+          if (f.x < -20) f.x = w + 16; else if (f.x > w + 20) f.x = -16;
+
+          ctx.globalAlpha = f.alpha;
+          if (f.crystal) {
+            ctx.save();
+            ctx.translate(f.x, f.y);
+            ctx.rotate(f.angle);
+            ctx.drawImage(crystalSprite, -f.size * 0.6, -f.size * 0.6, f.size * 1.2, f.size * 1.2);
+            ctx.restore();
+          } else {
+            ctx.drawImage(dotSprite, f.x - f.size * 0.5, f.y - f.size * 0.5, f.size, f.size);
+          }
+        }
+
+        for (let i = snowballs.length - 1; i >= 0; i--) {
+          const b = snowballs[i];
+          const spd = Math.hypot(b.vx, b.vy);
+          if (spd > 130) {
+            b.trail.push({ x: b.x, y: b.y });
+            if (b.trail.length > 11) b.trail.shift();
+          } else if (b.trail.length > 0) {
+            b.trail.shift();
+          }
+
+          if (!b.tethered && spd < 22) {
+            b.idleTime += dt;
+            if (b.idleTime > 25) b.fading = true;
+          } else {
+            b.idleTime = 0;
+          }
+
+          if (b.fading) {
+            b.life -= dt * 0.9;
+            if (b.life <= 0) { snowballs.splice(i, 1); continue; }
+          }
+          if (b.tethered) {
+            drawTether(ptr.x, ptr.y, b);
+          }
+          drawSnowball(b);
+        }
+
+        for (let i = bursts.length - 1; i >= 0; i--) {
+          const b = bursts[i];
+          b.life -= dt * 1.65;
+          if (b.life <= 0) { bursts.splice(i, 1); continue; }
+          b.vx *= Math.pow(0.25, dt);
+          b.vy += 180 * dt;
+          b.x += b.vx * dt;
+          b.y += b.vy * dt;
+          ctx.globalAlpha = b.life;
+          if (b.red) {
+            ctx.fillStyle = '#fb7185';
+            ctx.beginPath();
+            ctx.arc(b.x, b.y, b.size * 0.25, 0, Math.PI * 2);
+            ctx.fill();
+          } else {
+            ctx.drawImage(dotSprite, b.x - b.size * 0.5, b.y - b.size * 0.5, b.size, b.size);
+          }
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      toggleBtn.addEventListener('click', () => {
+        enabled = !enabled;
+        toggleBtn.classList.toggle('off', !enabled);
+        if (!enabled) {
+          releaseGrabbed();
+          snowballs = [];
+          bursts = [];
+          ctx.clearRect(0, 0, w, h);
+        } else {
+          lastTime = performance.now();
+        }
+      });
+
+      window.addEventListener('resize', resize);
+      resize();
+      requestAnimationFrame(frame);
+    })();
+
+    (function hideInjectedBadge() {
+      const ownSelector = '.preloader, .scroll-progress, .avatar-backdrop, .aurora-bg, #snow-canvas, .garland-wrap, .topbar, .page, .video-modal, .snowdrifts';
+
+      function conceal(el) {
+        if (!el || el.nodeType !== 1) return;
+        el.style.setProperty('display', 'none', 'important');
+        el.style.setProperty('visibility', 'hidden', 'important');
+        el.style.setProperty('opacity', '0', 'important');
+        el.style.setProperty('pointer-events', 'none', 'important');
+        el.style.setProperty('width', '0', 'important');
+        el.style.setProperty('height', '0', 'important');
+      }
+
+      function looksLikeNetlify(el) {
+        const tag = (el.tagName || '').toLowerCase();
+        const id = (el.id || '').toLowerCase();
+        const cls = (typeof el.className === 'string' ? el.className : '').toLowerCase();
+        const href = (el.getAttribute && (el.getAttribute('href') || '') || '').toLowerCase();
+        const src = (el.getAttribute && (el.getAttribute('src') || '') || '').toLowerCase();
+        if (tag.includes('netlify') || id.includes('netlify') || cls.includes('netlify') || href.includes('netlify') || src.includes('netlify')) {
+          return true;
+        }
+        const txt = (el.textContent || '').toLowerCase();
+        if (txt.includes('powered by netlify')) return true;
+        if (el.shadowRoot && (el.shadowRoot.textContent || '').toLowerCase().includes('netlify')) return true;
+        return false;
+      }
+
+      function sweep() {
+        document.querySelectorAll('a[href*="netlify" i], [id*="netlify" i], [class*="netlify" i], iframe[src*="netlify" i]').forEach(el => {
+          if (!el.closest(ownSelector)) conceal(el);
+        });
+
+        [document.body, document.documentElement].forEach(root => {
+          if (!root) return;
+          Array.from(root.children).forEach(el => {
+            const tag = el.tagName;
+            if (tag === 'HEAD' || tag === 'BODY' || tag === 'SCRIPT' || tag === 'STYLE' || tag === 'LINK') return;
+            if (el.matches && el.matches(ownSelector)) return;
+
+            const st = window.getComputedStyle(el);
+            const isClosedShadowHost = el.children.length === 0 && (el.textContent || '').trim() === '' && !el.shadowRoot;
+            if (looksLikeNetlify(el) || st.position === 'fixed' || tag.includes('-') || isClosedShadowHost) {
+              conceal(el);
+            }
+          });
+        });
+      }
+
+      sweep();
+      document.addEventListener('DOMContentLoaded', sweep);
+      window.addEventListener('load', sweep);
+      setTimeout(sweep, 400);
+      setTimeout(sweep, 1500);
+
+      const mo = new MutationObserver(sweep);
+      mo.observe(document.documentElement, { childList: true, subtree: true });
+    })();
+  </script>
+</body>
+</html>
